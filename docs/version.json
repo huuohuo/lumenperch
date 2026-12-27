@@ -1,22 +1,22 @@
 {
-  "tag_name": "build-53",
-  "published_at": "2026-12-26T16:48:52Z",
-  "html_url": "https://github.com/huuohuo/lumenperch/releases/tag/build-53",
+  "tag_name": "build-55",
+  "published_at": "2026-12-27T03:08:17Z",
+  "html_url": "https://github.com/huuohuo/lumenperch/releases/tag/build-55",
   "assets": [
     {
       "name": "LumenPerch-Setup.exe",
-      "size": 3246592,
-      "browser_download_url": "https://github.com/huuohuo/lumenperch/releases/download/build-53/LumenPerch-Setup.exe"
+      "size": 3246080,
+      "browser_download_url": "https://github.com/huuohuo/lumenperch/releases/download/build-55/LumenPerch-Setup.exe"
     },
     {
       "name": "LumenPerch-portable-x64.zip",
-      "size": 1916181,
-      "browser_download_url": "https://github.com/huuohuo/lumenperch/releases/download/build-53/LumenPerch-portable-x64.zip"
+      "size": 1915772,
+      "browser_download_url": "https://github.com/huuohuo/lumenperch/releases/download/build-55/LumenPerch-portable-x64.zip"
     },
     {
       "name": "SHA256SUMS.txt",
       "size": 183,
-      "browser_download_url": "https://github.com/huuohuo/lumenperch/releases/download/build-53/SHA256SUMS.txt"
+      "browser_download_url": "https://github.com/huuohuo/lumenperch/releases/download/build-55/SHA256SUMS.txt"
     }
   ]
 }
