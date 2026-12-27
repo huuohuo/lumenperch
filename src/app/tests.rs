@@ -256,6 +256,16 @@ fn a_long_clock_shrinks_to_fit_then_lets_the_day_go() {
 }
 
 #[test]
+fn a_month_and_weekday_clock_fits_the_closed_island_beside_the_time() {
+    // Chinese "12月27日 周日" with the time and a notification dot in the 148 DIP
+    // closed island: the centred time + date layout shrinks to fit instead of
+    // dropping the date like the old split layout did.
+    let (k, day) = idle_fit_scaled(148.0, 40.0, 82.0, 14.0, IDLE_GAP, IDLE_PAD);
+    assert!(day, "the month, weekday and time must all stay visible");
+    assert!((IDLE_MIN_SCALE..=1.0).contains(&k), "scale {k}");
+}
+
+#[test]
 fn the_date_sits_left_the_weekday_between_and_the_time_right_with_even_gaps() {
     let (date_x, week_x, time_x) = idle_places(148.0, 30.0, 42.0, 24.0, 0.0);
     let gaps = [date_x, week_x - (date_x + 42.0), time_x - (week_x + 24.0), 148.0 - (time_x + 30.0)];

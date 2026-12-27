@@ -408,9 +408,9 @@ fn draw_indicator(p: &mut Painter, ind: &crate::panels::StripIndicator, slot: Re
     }
 }
 
-/// The closed island with nothing going on: the month and day at the left,
-/// the weekday in the middle, the time at the right, and a dot for unread
-/// notifications after the time. A running timer takes the day's place.
+/// The closed island with nothing going on: the time beside the chosen date,
+/// centred together; a running timer takes the date's place at the left, with a
+/// dot for unread notifications after the time.
 fn draw_idle(p: &mut Painter, area: RectF, theme: &crate::config::Theme, date: ClockDate, dot: Option<crate::panels::StripIndicator>, countdown: Option<String>, scale: f32) {
     let time = clock::clock_text().0;
     let soft_color = if countdown.is_some() { theme.accent } else { theme.subtext };
@@ -425,14 +425,10 @@ fn draw_idle(p: &mut Painter, area: RectF, theme: &crate::config::Theme, date: C
     };
     let width = |p: &mut Painter, s: &str, st: &TextStyle| p.text_width(s, st).ceil() + 1.0;
     let text_w = |p: &mut Painter, s: &str, st: &TextStyle| if s.is_empty() { 0.0 } else { width(p, s, st) };
-    // The default style splits the day into date and weekday positioned across
-    // the pill; a countdown takes the date's place. Other styles keep the
-    // official centred time + date layout.
-    if countdown.is_some() || date == ClockDate::Day {
-        let (date_s, week_s) = match countdown {
-            Some(left) => (left, String::new()),
-            None => clock::day_parts(),
-        };
+    // Every date style uses the same centred time + date layout as its Settings
+    // preview. A countdown takes the date's place at the left, time at the right.
+    if let Some(left) = countdown {
+        let (date_s, week_s) = (left, String::new());
         let (tw, dw, ww) = (width(p, &time, &bold), text_w(p, &date_s, &soft), text_w(p, &week_s, &soft));
         // Longer words in some languages: smaller, then without the day (#47).
         let (k, show_day) = idle_fit_parts(area.w, tw, dw, ww, mark, base_pad);
